@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matthieu de Saint Martin</title>
 <meta name="description" content="Apprentice Product Development Engineer at Radiall · ICAM engineering student.">
-<meta property="og:title" content="Matthieu de Saint Martin">
-<meta property="og:description" content="Apprentice Product Development Engineer at Radiall · ICAM engineering student">
-<meta property="og:image" content="photo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthieudsm.github.io/">
+<meta property="og:title" content="Matthieu de Saint Martin | Portfolio">
+<meta property="og:description" content="Apprentice Product Development Engineer at Radiall · ICAM engineering student. Experience, skills and contact.">
+<meta property="og:image" content="https://matthieudsm.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matthieudsm.github.io/og-image.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -418,11 +424,12 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
         body: JSON.stringify({name, email, _subject: 'Website: ' + $('f-subject').value, message: msg, _honey: form.querySelector('.hp').value, _template: 'table', _replyto: email})
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error();
+      if (!res.ok || String(data.success) !== 'true') throw new Error(typeof data.message === 'string' ? data.message : '');
       form.reset();
       status.className = 'status ok'; status.textContent = 'Thank you, your message has been sent. I will reply soon.';
-    } catch {
+    } catch (err) {
       status.className = 'status err';
+      if (err && /activat/i.test(err.message)) { status.textContent = 'This form is not activated yet. Please email me directly at matthieu.desaintmartin.pro@gmail.com.'; return; }
       status.textContent = 'The message could not be sent from here. Please email me directly at matthieu.desaintmartin.pro@gmail.com.';
     } finally {
       btn.disabled = false; btn.textContent = 'Send message';
