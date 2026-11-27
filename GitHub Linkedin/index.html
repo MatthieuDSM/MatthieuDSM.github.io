@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthieu de Saint Martin</title>
+<meta name="description" content="Apprentice Product Development Engineer at Radiall · ICAM engineering student.">
+<meta property="og:title" content="Matthieu de Saint Martin">
+<meta property="og:description" content="Apprentice Product Development Engineer at Radiall · ICAM engineering student">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober and professional, a personal site that reads like the CV.
+   IDEA: four short pages (profile card, experience, skills, contact), one view at a time.
+   PICTURE: the round portrait inside a clean white profile card.
+   COLOUR and TYPE: white page, CV navy #24344d and CV blue #3d82ea; Montserrat for titles, Inter for text.
+   LAYOUT: sticky top bar with four tabs; each view centred, max 1000px. */
+:root{color-scheme:light;
+  --bg:#ffffff;--ink:#1f2b3d;--mute:#5d6676;--line:#e6e9ee;
+  --navy:#24344d;--blue:#3d82ea;--blue-soft:#eef4fe;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:22px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+h2::after{content:"";flex:1;height:2px;background:var(--line)}
+h3{font-size:16px;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:rgb(255 255 255 / .94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.bar .me{font-family:Montserrat,sans-serif;font-weight:700;text-decoration:none;color:var(--navy);white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:9px 13px;border-radius:8px;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--navy);background:var(--blue-soft)}
+nav a[aria-current]{color:var(--navy);background:var(--blue-soft);font-weight:600}
+
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px)}
+.view[hidden]{display:none}
+.view[data-view=home]:not([hidden]){min-height:calc(100vh - 240px);display:grid;align-content:center}
+.view{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* profile card */
+.card{border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -18px rgb(31 43 61 / .25)}
+.profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 36px;align-items:center;padding:clamp(22px,4vw,44px)}
+.avatar{width:clamp(120px,15vw,168px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid #fff;box-shadow:0 0 0 1px var(--line),0 8px 20px rgb(31 43 61 / .15)}
+.profile h1{font-size:min(40px,5.6vw);font-weight:800;color:var(--navy);white-space:nowrap}
+.profile h1 span{color:var(--blue)}
+.info{list-style:none;margin:14px 0 22px;padding:0;display:grid;gap:4px;font-size:15px;color:var(--mute)}
+.info li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.info li::before{content:"–";flex:none;width:8px;color:var(--mute)}
+.info li.strong{font-size:17px;color:var(--ink);font-weight:500}
+.info li.strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.info li:nth-child(3){margin-top:8px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--blue);color:var(--blue);background:#fff;cursor:pointer}
+.btn.main{background:var(--blue);color:#fff}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.orgs{grid-column:1/-1;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.orgs li{gap:28px !important}
+.orgs li{display:flex;align-items:center;gap:16px;font-weight:600;font-size:16px;white-space:nowrap}
+.orgs .lg{display:flex;align-items:center;justify-content:center;width:140px}
+.orgs img{display:block;width:140px;height:auto}
+.orgs img[src*=icam]{width:122px}
+.logo{flex:none;width:76px;height:46px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:start}
+.logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+
+/* experience */
+.page{display:grid;gap:52px;max-width:860px;margin:0 auto}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0;margin:0;padding:0}
+.item .logo{width:96px;height:60px;padding:8px 10px}
+.item .logo.round{padding:4px}
+.org{color:var(--mute);font-size:15px;margin:3px 0 0}
+.org a,.ext{color:var(--navy);text-decoration:underline;text-decoration-color:#c9d3e3;text-underline-offset:3px}
+.org a:hover,.ext:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.ext::after{content:" ↗";font-size:.85em}
+a.logo:hover{border-color:var(--blue)}
+.role{font-size:14px;color:var(--mute);margin:3px 0 0}
+.field{color:var(--blue);font-style:italic;font-size:15px;margin:8px 0 6px}
+.item p:last-child{margin:0}
+
+/* skills page */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 56px}
+.lvl{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 12px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 8px;margin-bottom:24px}
+.app{display:grid;justify-items:center;gap:6px;font-size:12.5px;text-align:center;white-space:nowrap}
+.app img{width:40px;height:40px;object-fit:contain}
+.langs{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.langs li{display:grid;grid-template-columns:30px 80px minmax(0,1fr) 56px;align-items:center;gap:12px;font-size:15px}
+.langs img{width:30px;height:20px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.langs b{font-weight:600;text-align:right;white-space:nowrap}
+.interest{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;margin-bottom:24px}
+.interest:last-child{margin:0}
+.interest>img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.interest p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.badge{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-style:italic;color:var(--mute)}
+.badge img{height:44px;width:auto}
+.badge{flex-wrap:wrap}
+.badge .ext{font-style:normal}
+.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.interests .interest{margin:0}
+.stack{display:grid;gap:52px;align-content:start}
+.certs{margin:0;padding-left:18px}
+.certs li{padding:3px 0}
+
+/* contact */
+.contact{max-width:640px;margin:0 auto;padding:clamp(22px,4vw,40px)}
+.contact h1{font-size:clamp(28px,4vw,36px);color:var(--navy);font-weight:800}
+.contact>p{color:var(--mute);margin:10px 0 26px}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);padding:12px 14px;border:1px solid #cfd5de;border-radius:10px;background:#fff;width:100%}
+textarea{min-height:150px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.status{margin:0;font-size:15px;min-height:1.6em}
+.status.ok{color:#1b7f4b}.status.err{color:#b3261e}
+.alt{font-size:14px;color:var(--mute);margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14px;color:var(--mute);text-align:center}
+
+@media (max-width:860px){
+  .profile{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .orgs{width:100%;gap:16px}
+  .two,.interests{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .bar .me{display:none}
+  nav{margin:0 auto}
+  nav a{padding:8px 10px;font-size:14px}
+  .profile h1{font-size:6.2vw}
+  .info li{white-space:normal;align-items:baseline}
+  .orgs li{white-space:normal;font-size:15px}
+  .orgs .lg{width:100px}
+  .orgs img{width:100px}
+  .orgs img[src*=icam]{width:88px}
+  .info li.strong{font-size:16px}
+  .info li::before{transform:translateY(-2px)}
+  .item{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .item .logo{width:72px;height:46px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .langs li{grid-template-columns:30px 70px minmax(0,1fr) 50px;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="me" href="#home">Matthieu de Saint Martin</a>
+    <nav aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" data-view="home">
+    <div class="card profile">
+      <img class="avatar" src="photo.jpg" alt="Portrait of Matthieu de Saint Martin" width="900" height="900">
+      <div>
+        <h1>Matthieu <span>de Saint Martin</span></h1>
+        <ul class="info">
+          <li class="strong">Apprentice Product Development Engineer at Radiall</li>
+          <li class="strong">ICAM engineering student</li>
+          <li>Tours, France</li>
+          <li>matthieu.desaintmartin.pro@gmail.com</li>
+          <li>matthieu.de-saint-martin@2028.icam.fr</li>
+        </ul>
+        <div class="cta">
+          <a class="btn main" href="#contact">Contact me</a>
+          <a class="btn" href="#experience">My experience</a>
+          <a class="btn" href="https://www.linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <ul class="orgs" aria-label="Current">
+        <li><a class="lg" href="https://www.icam.fr" target="_blank" rel="noopener"><img src="img/icam-home.png" alt="ICAM General Engineering School"></a><a class="ext" href="https://www.icam.fr" target="_blank" rel="noopener">ICAM General Engineering School</a></li>
+        <li><a class="lg" href="https://www.radiall.com" target="_blank" rel="noopener"><img src="img/radiall-home.png" alt="Radiall"></a><a class="ext" href="https://www.radiall.com" target="_blank" rel="noopener">Radiall</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="view" data-view="experience" hidden>
+    <div class="page">
+      <div>
+        <h2>Experience</h2>
+        <article class="item">
+          <a class="logo" href="https://www.radiall.com" target="_blank" rel="noopener"><img src="img/radiall-home.png" alt="Radiall"></a>
+          <div>
+            <h3>Apprentice Product Development Engineer</h3>
+            <p class="org"><a class="ext" href="https://www.radiall.com" target="_blank" rel="noopener">Radiall</a> · Château-Renault, France</p>
+            <p class="field">High frequency cable assemblies for space and defense</p>
+            <p>I work in the RF&amp;I Design Office, contributing to space-grade interconnection solutions. I analyze and update technical datasheets, produce documentation for cable assemblies and support technical projects, which strengthens my analytical skills and my knowledge of RF engineering.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.diagraph.de" target="_blank" rel="noopener"><img src="img/diagraph.png" alt="ITW Diagraph"></a>
+          <div>
+            <h3>Intern in Service Departments</h3>
+            <p class="org"><a class="ext" href="https://www.diagraph.de" target="_blank" rel="noopener">ITW Diagraph</a> · Würzburg, Germany</p>
+            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
+            <p>Three-month internship in Germany: I diagnosed and repaired industrial marking systems by identifying failures and developing technical solutions. I also built five machines from scratch on my own, strengthening my autonomy and problem-solving skills.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.allenfrance.com" target="_blank" rel="noopener"><img src="img/allen.png" alt="Allen"></a>
+          <div>
+            <h3>Technical &amp; Logistics Assistant (internship)</h3>
+            <p class="org"><a class="ext" href="https://www.allenfrance.com" target="_blank" rel="noopener">Allen France</a> · La Ville-aux-Dames, France</p>
+            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
+            <p>Maintenance and troubleshooting of industrial marking systems in a pharmaceutical production environment. I learned to analyze technical issues, find suitable solutions and adapt to operational constraints, and I trained production line operators.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.mecachrome.com" target="_blank" rel="noopener"><img src="img/mecachrome.png" alt="Mecachrome"></a>
+          <div>
+            <h3>Aerospace Maintenance Intern</h3>
+            <p class="org"><a class="ext" href="https://www.mecachrome.com" target="_blank" rel="noopener">Mecachrome</a> · Amboise, France</p>
+            <p class="field">Aerospace maintenance and continuous improvement</p>
+            <p>I analyzed maintenance practices, updated technical procedures, and contributed to spare parts inventory management and 5S implementation. Daily technical meetings and problem-solving sessions taught me to analyze issues, propose practical solutions and improve existing processes.</p>
+          </div>
+        </article>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <article class="item">
+          <a class="logo" href="https://www.icam.fr" target="_blank" rel="noopener"><img src="img/icam.png" alt="ICAM"></a>
+          <div>
+            <h3>ICAM General Engineering School</h3>
+            <p class="org">2023 – 2028</p>
+            <p class="field">Focus on electrical engineering and mechanical engineering</p>
+            <p>Two-year integrated preparatory cycle, then engineering cycle as an apprentice at Radiall. Member of the robotics programming team (PAMI, <a class="ext" href="https://www.eurobot.org" target="_blank" rel="noopener">Eurobot competition</a>).</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/lycee-prive-sainte-ursule" target="_blank" rel="noopener"><img src="img/sainte-ursule.png" alt="Sainte Ursule High School"></a>
+          <div>
+            <h3>Sainte Ursule High School, Tours</h3>
+            <p class="org">2020 – 2023</p>
+            <p class="field">Baccalaureate with honors, European section</p>
+          </div>
+        </article>
+      </div>
+      <div>
+        <h2>Volunteering</h2>
+        <article class="item">
+          <a class="logo round" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener"><img src="img/anf.png" alt="ANF"></a>
+          <div>
+            <h3><a class="ext" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener">Association d'entraide de la Noblesse Française (ANF)</a> · Oct 2026 – present</h3>
+            <p class="role">Member</p>
+            <p class="field">Arts and culture</p>
+            <p>Member of this mutual-aid association, founded in 1932.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo round" href="https://www.ssvp.fr" target="_blank" rel="noopener"><img src="img/ssvp.png" alt="Société de Saint-Vincent-de-Paul"></a>
+          <div>
+            <h3><a class="ext" href="https://www.ssvp.fr" target="_blank" rel="noopener">Société de Saint-Vincent-de-Paul France</a> · Dec 2023 – present</h3>
+            <p class="role">Volunteer street outreach</p>
+            <p class="field">Social services</p>
+            <p>With a group of young students, I take part in street outreach rounds in the city centre, offering coffee or soup and a moment of conversation to people in need.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo round" href="https://efs.sante.fr" target="_blank" rel="noopener"><img src="img/efs.png" alt="EFS"></a>
+          <div>
+            <h3><a class="ext" href="https://efs.sante.fr" target="_blank" rel="noopener">Établissement Français du Sang (EFS)</a> · June 2024</h3>
+            <p class="role">Blood donation</p>
+            <p class="field">Health</p>
+            <p>Donated blood through the French Blood Establishment, contributing to the national blood supply and helping patients in need.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="view" data-view="skills" hidden>
+    <div class="two">
+      <div>
+        <h2>Skills</h2>
+        <p class="lvl">Advanced</p>
+        <div class="apps">
+          <span class="app"><img src="img/word.png" alt="">Word</span>
+          <span class="app"><img src="img/powerpoint.png" alt="">PowerPoint</span>
+          <span class="app"><img src="img/excel.png" alt="">Excel</span>
+          <span class="app"><img src="img/canva.png" alt="">Canva</span>
+          <span class="app"><img src="img/premierepro.svg" alt="">Premiere Pro</span>
+          <span class="app"><img src="img/photoshop.svg" alt="">Photoshop</span>
+        </div>
+        <p class="lvl">Basic / Intermediate</p>
+        <div class="apps">
+          <span class="app"><img src="img/vscode.svg" alt="">VS Code</span>
+          <span class="app"><img src="img/solidworks.png" alt="">SolidWorks</span>
+          <span class="app"><img src="img/matlab.svg" alt="">Matlab</span>
+          <span class="app"><img src="img/python.svg" alt="">Python</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div>
+          <h2>Languages</h2>
+          <ul class="langs">
+            <li><img src="img/flag-gb.png" alt="">English<span class="meter"><i style="width:72%"></i></span><b>B2</b></li>
+            <li><img src="img/flag-de.png" alt="">German<span class="meter"><i style="width:32%"></i></span><b>A2</b></li>
+            <li><img src="img/flag-fr.png" alt="">French<span class="meter"><i style="width:100%"></i></span><b>Native</b></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul class="certs">
+            <li>Driver's license (category B)</li>
+            <li>French general baccalaureate, with honors</li>
+          </ul>
+        </div>
+      </div>
+      <div style="grid-column:1/-1">
+        <h2>Interests</h2>
+        <div class="interests">
+          <div class="interest">
+            <img src="img/hightech.png" alt="">
+            <div>
+              <h3>High-tech / Electrical engineering</h3>
+              <p>I follow technological innovations closely and will attend CES 2027, the world's biggest tech show, as an industry attendee.</p>
+              <span class="badge"><a href="https://en.wikipedia.org/wiki/Consumer_Electronics_Show" target="_blank" rel="noopener"><img src="img/ces.png" alt="CES" style="height:52px"></a><a class="ext" href="https://en.wikipedia.org/wiki/Consumer_Electronics_Show" target="_blank" rel="noopener">What is CES?</a></span>
+            </div>
+          </div>
+          <div class="interest">
+            <img src="img/genealogy.png" alt="">
+            <div>
+              <h3>Genealogy / Historical research</h3>
+              <p>Researching historical archives and cross-checking sources builds rigor and analytical thinking. I also take part in the activities of a French-American heritage society in Paris.</p>
+              <span class="badge"><a href="https://en.wikipedia.org/wiki/Society_of_the_Cincinnati" target="_blank" rel="noopener"><img src="img/cincinnati-emblem.png" alt="" style="height:72px"></a><a class="ext" href="https://en.wikipedia.org/wiki/Society_of_the_Cincinnati" target="_blank" rel="noopener">The Society of the Cincinnati</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" data-view="contact" hidden>
+    <div class="card contact">
+      <h1>Contact me</h1>
+      <p>Leave me a message and I will get back to you by email.</p>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Subject
+          <select id="f-subject" name="_subject">
+            <option>Job opportunity</option>
+            <option>Collaboration or project</option>
+            <option>Networking</option>
+            <option>Question about my profile</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Message<textarea id="f-msg" name="message" required></textarea></label>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cta"><button class="btn main" id="send" type="submit">Send message</button></div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <p class="alt">You can also write to me directly :<br>matthieu.desaintmartin.pro@gmail.com<br>matthieu.de-saint-martin@2028.icam.fr</p>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="y">2026</span> Matthieu de Saint Martin</footer>
+
+<script>
+{
+  // Form endpoint: FormSubmit forwards each message to this address.
+  const ENDPOINT = 'https://formsubmit.co/ajax/matthieu.desaintmartin.pro@gmail.com';
+
+  const views = [...document.querySelectorAll('.view')];
+  const links = [...document.querySelectorAll('nav a')];
+  const show = () => {
+    let id = location.hash.slice(1);
+    if (!views.some(v => v.dataset.view === id)) id = 'home';
+    views.forEach(v => v.hidden = v.dataset.view !== id);
+    links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  const form = document.getElementById('form');
+  const status = document.getElementById('status');
+  const btn = document.getElementById('send');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const $ = id => document.getElementById(id);
+    const name = $('f-name').value.trim(), email = $('f-email').value.trim(), msg = $('f-msg').value.trim();
+    status.className = 'status err';
+    if (!name || !msg || !/^\S+@\S+\.\S+$/.test(email)) { status.textContent = 'Please fill in your name, a valid email and your message.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; status.className = 'status'; status.textContent = '';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({name, email, _subject: 'Website: ' + $('f-subject').value, message: msg, _honey: form.querySelector('.hp').value, _template: 'table', _replyto: email})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error();
+      form.reset();
+      status.className = 'status ok'; status.textContent = 'Thank you, your message has been sent. I will reply soon.';
+    } catch {
+      status.className = 'status err';
+      status.textContent = 'The message could not be sent from here. Please email me directly at matthieu.desaintmartin.pro@gmail.com.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send message';
+    }
+  });
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
