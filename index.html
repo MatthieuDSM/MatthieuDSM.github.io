@@ -22,10 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sober and professional, a personal site that reads like the CV.
-   IDEA: four short pages (profile card, experience, skills, contact), one view at a time.
+   IDEA: six short pages (home, skills, education, experience, personal projects, contact), one view at a time.
    PICTURE: the round portrait inside a clean white profile card.
    COLOUR and TYPE: white page, CV navy #24344d and CV blue #3d82ea; Montserrat for titles, Inter for text.
-   LAYOUT: sticky top bar with four tabs; each view centred, max 1000px. */
+   LAYOUT: sticky top bar with six tabs; each view centred, max 1000px. */
 :root{color-scheme:light;
   --bg:#ffffff;--ink:#1f2b3d;--mute:#5d6676;--line:#e6e9ee;
   --navy:#24344d;--blue:#3d82ea;--blue-soft:#eef4fe;
@@ -119,6 +119,7 @@ a.logo:hover{border-color:var(--blue)}
 .stack{display:grid;gap:52px;align-content:start}
 .certs{margin:0;padding-left:18px}
 .certs li{padding:3px 0}
+.soon{color:var(--mute);margin:0;padding:28px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
 
 /* contact */
 .contact{max-width:640px;margin:0 auto;padding:clamp(22px,4vw,40px)}
@@ -144,7 +145,8 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
 @media (max-width:600px){
   .bar .me{display:none}
   nav{margin:0 auto}
-  nav a{padding:8px 10px;font-size:14px}
+  nav{justify-content:center}
+  nav a{padding:7px 9px;font-size:13.5px}
   .profile h1{font-size:6.2vw}
   .info li{white-space:normal;align-items:baseline}
   .orgs li{white-space:normal;font-size:15px}
@@ -167,8 +169,10 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
     <a class="me" href="#home">Matthieu de Saint Martin</a>
     <nav aria-label="Pages">
       <a href="#home">Home</a>
-      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Personal projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -198,101 +202,6 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
         <li><a class="lg" href="https://www.icam.fr" target="_blank" rel="noopener"><img src="img/icam-home.png" alt="ICAM General Engineering School"></a><a class="ext" href="https://www.icam.fr" target="_blank" rel="noopener">ICAM General Engineering School</a></li>
         <li><a class="lg" href="https://www.radiall.com" target="_blank" rel="noopener"><img src="img/radiall-home.png" alt="Radiall"></a><a class="ext" href="https://www.radiall.com" target="_blank" rel="noopener">Radiall</a></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="view" data-view="experience" hidden>
-    <div class="page">
-      <div>
-        <h2>Experience</h2>
-        <article class="item">
-          <a class="logo" href="https://www.radiall.com" target="_blank" rel="noopener"><img src="img/radiall-home.png" alt="Radiall"></a>
-          <div>
-            <h3>Apprentice Product Development Engineer</h3>
-            <p class="org"><a class="ext" href="https://www.radiall.com" target="_blank" rel="noopener">Radiall</a> · Château-Renault, France</p>
-            <p class="field">High frequency cable assemblies for space and defense</p>
-            <p>I work in the RF&amp;I Design Office, contributing to space-grade interconnection solutions. I analyze and update technical datasheets, produce documentation for cable assemblies and support technical projects, which strengthens my analytical skills and my knowledge of RF engineering.</p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo" href="https://www.diagraph.de" target="_blank" rel="noopener"><img src="img/diagraph.png" alt="ITW Diagraph"></a>
-          <div>
-            <h3>Intern in Service Departments</h3>
-            <p class="org"><a class="ext" href="https://www.diagraph.de" target="_blank" rel="noopener">ITW Diagraph</a> · Würzburg, Germany</p>
-            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
-            <p>Three-month internship in Germany: I diagnosed and repaired industrial marking systems by identifying failures and developing technical solutions. I also built five machines from scratch on my own, strengthening my autonomy and problem-solving skills.</p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo" href="https://www.allenfrance.com" target="_blank" rel="noopener"><img src="img/allen.png" alt="Allen"></a>
-          <div>
-            <h3>Technical &amp; Logistics Assistant (internship)</h3>
-            <p class="org"><a class="ext" href="https://www.allenfrance.com" target="_blank" rel="noopener">Allen France</a> · La Ville-aux-Dames, France</p>
-            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
-            <p>Maintenance and troubleshooting of industrial marking systems in a pharmaceutical production environment. I learned to analyze technical issues, find suitable solutions and adapt to operational constraints, and I trained production line operators.</p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo" href="https://www.mecachrome.com" target="_blank" rel="noopener"><img src="img/mecachrome.png" alt="Mecachrome"></a>
-          <div>
-            <h3>Aerospace Maintenance Intern</h3>
-            <p class="org"><a class="ext" href="https://www.mecachrome.com" target="_blank" rel="noopener">Mecachrome</a> · Amboise, France</p>
-            <p class="field">Aerospace maintenance and continuous improvement</p>
-            <p>I analyzed maintenance practices, updated technical procedures, and contributed to spare parts inventory management and 5S implementation. Daily technical meetings and problem-solving sessions taught me to analyze issues, propose practical solutions and improve existing processes.</p>
-          </div>
-        </article>
-      </div>
-      <div>
-        <h2>Education</h2>
-        <article class="item">
-          <a class="logo" href="https://www.icam.fr" target="_blank" rel="noopener"><img src="img/icam.png" alt="ICAM"></a>
-          <div>
-            <h3>ICAM General Engineering School</h3>
-            <p class="org">2023 – 2028</p>
-            <p class="field">Focus on electrical engineering and mechanical engineering</p>
-            <p>Two-year integrated preparatory cycle, then engineering cycle as an apprentice at Radiall. </p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo" href="https://www.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/lycee-prive-sainte-ursule" target="_blank" rel="noopener"><img src="img/sainte-ursule.png" alt="Sainte Ursule High School"></a>
-          <div>
-            <h3>Sainte Ursule High School, Tours</h3>
-            <p class="org">2020 – 2023</p>
-            <p class="field">Baccalaureate with honors, European section</p>
-          </div>
-        </article>
-      </div>
-      <div>
-        <h2>Volunteering</h2>
-        <article class="item">
-          <a class="logo round" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener"><img src="img/anf.png" alt="ANF"></a>
-          <div>
-            <h3><a class="ext" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener">Association d'entraide de la Noblesse Française (ANF)</a> · Oct 2026 – present</h3>
-            <p class="role">Member</p>
-            <p class="field">Arts and culture</p>
-            <p>Member of this mutual-aid association, founded in 1932.</p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo round" href="https://www.ssvp.fr" target="_blank" rel="noopener"><img src="img/ssvp.png" alt="Société de Saint-Vincent-de-Paul"></a>
-          <div>
-            <h3><a class="ext" href="https://www.ssvp.fr" target="_blank" rel="noopener">Société de Saint-Vincent-de-Paul France</a> · Dec 2023 – present</h3>
-            <p class="role">Volunteer street outreach</p>
-            <p class="field">Social services</p>
-            <p>With a group of young students, I take part in street outreach rounds in the city centre, offering coffee or soup and a moment of conversation to people in need.</p>
-          </div>
-        </article>
-        <article class="item">
-          <a class="logo round" href="https://efs.sante.fr" target="_blank" rel="noopener"><img src="img/efs.png" alt="EFS"></a>
-          <div>
-            <h3><a class="ext" href="https://efs.sante.fr" target="_blank" rel="noopener">Établissement Français du Sang (EFS)</a> · June 2024</h3>
-            <p class="role">Blood donation</p>
-            <p class="field">Health</p>
-            <p>Donated blood through the French Blood Establishment, contributing to the national blood supply and helping patients in need.</p>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -355,6 +264,117 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="view" data-view="education" hidden>
+    <div class="page">
+      <div>
+        <h2>Education</h2>
+        <article class="item">
+          <a class="logo" href="https://www.icam.fr" target="_blank" rel="noopener"><img src="img/icam.png" alt="ICAM"></a>
+          <div>
+            <h3>ICAM General Engineering School</h3>
+            <p class="org">2023 – 2028</p>
+            <p class="field">Focus on electrical engineering and mechanical engineering</p>
+            <p>Two-year integrated preparatory cycle, then engineering cycle as an apprentice at Radiall. </p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/indre-et-loire/lycee-prive-sainte-ursule" target="_blank" rel="noopener"><img src="img/sainte-ursule.png" alt="Sainte Ursule High School"></a>
+          <div>
+            <h3>Sainte Ursule High School, Tours</h3>
+            <p class="org">2020 – 2023</p>
+            <p class="field">Baccalaureate with honors, European section</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="view" data-view="experience" hidden>
+    <div class="page">
+      <div>
+        <h2>Experience</h2>
+        <article class="item">
+          <a class="logo" href="https://www.radiall.com" target="_blank" rel="noopener"><img src="img/radiall-home.png" alt="Radiall"></a>
+          <div>
+            <h3>Apprentice Product Development Engineer</h3>
+            <p class="org"><a class="ext" href="https://www.radiall.com" target="_blank" rel="noopener">Radiall</a> · Château-Renault, France</p>
+            <p class="field">High frequency cable assemblies for space and defense</p>
+            <p>I work in the RF&amp;I Design Office, contributing to space-grade interconnection solutions. I analyze and update technical datasheets, produce documentation for cable assemblies and support technical projects, which strengthens my analytical skills and my knowledge of RF engineering.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.diagraph.de" target="_blank" rel="noopener"><img src="img/diagraph.png" alt="ITW Diagraph"></a>
+          <div>
+            <h3>Intern in Service Departments</h3>
+            <p class="org"><a class="ext" href="https://www.diagraph.de" target="_blank" rel="noopener">ITW Diagraph</a> · Würzburg, Germany</p>
+            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
+            <p>Three-month internship in Germany: I diagnosed and repaired industrial marking systems by identifying failures and developing technical solutions. I also built five machines from scratch on my own, strengthening my autonomy and problem-solving skills.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.allenfrance.com" target="_blank" rel="noopener"><img src="img/allen.png" alt="Allen"></a>
+          <div>
+            <h3>Technical &amp; Logistics Assistant (internship)</h3>
+            <p class="org"><a class="ext" href="https://www.allenfrance.com" target="_blank" rel="noopener">Allen France</a> · La Ville-aux-Dames, France</p>
+            <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
+            <p>Maintenance and troubleshooting of industrial marking systems in a pharmaceutical production environment. I learned to analyze technical issues, find suitable solutions and adapt to operational constraints, and I trained production line operators.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo" href="https://www.mecachrome.com" target="_blank" rel="noopener"><img src="img/mecachrome.png" alt="Mecachrome"></a>
+          <div>
+            <h3>Aerospace Maintenance Intern</h3>
+            <p class="org"><a class="ext" href="https://www.mecachrome.com" target="_blank" rel="noopener">Mecachrome</a> · Amboise, France</p>
+            <p class="field">Aerospace maintenance and continuous improvement</p>
+            <p>I analyzed maintenance practices, updated technical procedures, and contributed to spare parts inventory management and 5S implementation. Daily technical meetings and problem-solving sessions taught me to analyze issues, propose practical solutions and improve existing processes.</p>
+          </div>
+        </article>
+      </div>
+      <div>
+        <h2>Volunteering</h2>
+        <article class="item">
+          <a class="logo round" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener"><img src="img/anf.png" alt="ANF"></a>
+          <div>
+            <h3><a class="ext" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener">Association d'entraide de la Noblesse Française (ANF)</a> · Oct 2026 – present</h3>
+            <p class="role">Member</p>
+            <p class="field">Arts and culture</p>
+            <p>Member of this mutual-aid association, founded in 1932.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo round" href="https://www.ssvp.fr" target="_blank" rel="noopener"><img src="img/ssvp.png" alt="Société de Saint-Vincent-de-Paul"></a>
+          <div>
+            <h3><a class="ext" href="https://www.ssvp.fr" target="_blank" rel="noopener">Société de Saint-Vincent-de-Paul France</a> · Dec 2023 – present</h3>
+            <p class="role">Volunteer street outreach</p>
+            <p class="field">Social services</p>
+            <p>With a group of young students, I take part in street outreach rounds in the city centre, offering coffee or soup and a moment of conversation to people in need.</p>
+          </div>
+        </article>
+        <article class="item">
+          <a class="logo round" href="https://efs.sante.fr" target="_blank" rel="noopener"><img src="img/efs.png" alt="EFS"></a>
+          <div>
+            <h3><a class="ext" href="https://efs.sante.fr" target="_blank" rel="noopener">Établissement Français du Sang (EFS)</a> · June 2024</h3>
+            <p class="role">Blood donation</p>
+            <p class="field">Health</p>
+            <p>Donated blood through the French Blood Establishment, contributing to the national blood supply and helping patients in need.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL PROJECTS -->
+  <section class="view" data-view="projects" hidden>
+    <div class="page">
+      <div>
+        <h2>Personal projects</h2>
+        <p class="soon">Coming soon.</p>
       </div>
     </div>
   </section>
