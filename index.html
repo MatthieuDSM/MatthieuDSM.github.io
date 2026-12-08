@@ -22,12 +22,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sober and professional, a personal site that reads like the CV.
-   IDEA: six short pages (home, skills, education, experience, personal projects, contact), one view at a time.
+   IDEA: seven short pages (home, skills, education, experience, volunteering, personal projects, contact), one view at a time.
    PICTURE: the round portrait inside a clean white profile card.
    COLOUR and TYPE: white page, CV navy #24344d and CV blue #3d82ea; Montserrat for titles, Inter for text.
-   LAYOUT: sticky top bar with six tabs; each view centred, max 1000px. */
+   LAYOUT: sticky top bar with seven tabs; each view centred, max 1000px. */
 :root{color-scheme:light;
-  --bg:#ffffff;--ink:#1f2b3d;--mute:#5d6676;--line:#e6e9ee;
+  --bg:#ffffff;--ink:#24344d;--mute:#56698a;--line:#e6e9ee;
   --navy:#24344d;--blue:#3d82ea;--blue-soft:#eef4fe;
 }
 *{box-sizing:border-box;min-width:0}
@@ -91,6 +91,8 @@ main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64p
 .ext::after{content:" ↗";font-size:.85em}
 a.logo:hover{border-color:var(--blue)}
 .role{font-size:14px;color:var(--mute);margin:3px 0 0}
+.date{font-size:14px;font-weight:600;color:var(--blue);margin:3px 0 0}
+.item .date+p:last-child{margin-top:8px}
 .field{color:var(--blue);font-style:italic;font-size:15px;margin:8px 0 6px}
 .item p:last-child{margin:0}
 
@@ -172,6 +174,7 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
+      <a href="#volunteering">Volunteering</a>
       <a href="#projects">Personal projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -313,6 +316,7 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
           <div>
             <h3>Intern in Service Departments</h3>
             <p class="org"><a class="ext" href="https://www.diagraph.de" target="_blank" rel="noopener">ITW Diagraph</a> · Würzburg, Germany</p>
+            <p class="date">June 8 – September 1, 2026</p>
             <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
             <p>Three-month internship in Germany: I diagnosed and repaired industrial marking systems by identifying failures and developing technical solutions. I also built five machines from scratch on my own, strengthening my autonomy and problem-solving skills.</p>
           </div>
@@ -322,6 +326,7 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
           <div>
             <h3>Technical &amp; Logistics Assistant (internship)</h3>
             <p class="org"><a class="ext" href="https://www.allenfrance.com" target="_blank" rel="noopener">Allen France</a> · La Ville-aux-Dames, France</p>
+            <p class="date">August 5 – August 30, 2024</p>
             <p class="field">Industrial marking systems (machine assembly, industrial maintenance)</p>
             <p>Maintenance and troubleshooting of industrial marking systems in a pharmaceutical production environment. I learned to analyze technical issues, find suitable solutions and adapt to operational constraints, and I trained production line operators.</p>
           </div>
@@ -331,17 +336,44 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
           <div>
             <h3>Aerospace Maintenance Intern</h3>
             <p class="org"><a class="ext" href="https://www.mecachrome.com" target="_blank" rel="noopener">Mecachrome</a> · Amboise, France</p>
+            <p class="date">May 27 – July 12, 2024</p>
             <p class="field">Aerospace maintenance and continuous improvement</p>
             <p>I analyzed maintenance practices, updated technical procedures, and contributed to spare parts inventory management and 5S implementation. Daily technical meetings and problem-solving sessions taught me to analyze issues, propose practical solutions and improve existing processes.</p>
           </div>
         </article>
+        <article class="item">
+          <span class="logo"><img src="img/liotard.png" alt="Liotard"></span>
+          <div>
+            <h3>Intern</h3>
+            <p class="org">Société Métallurgique Liotard Frères · Saint-Pierre-des-Corps, France</p>
+            <p class="date">October 16 – October 27, 2023</p>
+            <p class="field">Metalworking and gas cylinder manufacturing</p>
+            <p>Two-week internship in an industrial metalworking plant.</p>
+          </div>
+        </article>
+        <article class="item">
+          <span class="logo"><img src="img/manheome.png" alt="Manheome"></span>
+          <div>
+            <h3>Intern</h3>
+            <p class="org">Manheome</p>
+            <p class="date">February 17 – February 21, 2020</p>
+            <p>One-week internship, my very first experience in a company.</p>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEERING -->
+  <section class="view" data-view="volunteering" hidden>
+    <div class="page">
       <div>
         <h2>Volunteering</h2>
         <article class="item">
           <a class="logo round" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener"><img src="img/anf.png" alt="ANF"></a>
           <div>
-            <h3><a class="ext" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener">Association d'entraide de la Noblesse Française (ANF)</a> · Oct 2026 – present</h3>
+            <h3><a class="ext" href="https://www.anf.asso.fr/en/" target="_blank" rel="noopener">Association d'entraide de la Noblesse Française (ANF)</a></h3>
+            <p class="date">Oct 2026 – present</p>
             <p class="role">Member</p>
             <p class="field">Arts and culture</p>
             <p>Member of this mutual-aid association, founded in 1932.</p>
@@ -350,7 +382,8 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
         <article class="item">
           <a class="logo round" href="https://www.ssvp.fr" target="_blank" rel="noopener"><img src="img/ssvp.png" alt="Société de Saint-Vincent-de-Paul"></a>
           <div>
-            <h3><a class="ext" href="https://www.ssvp.fr" target="_blank" rel="noopener">Société de Saint-Vincent-de-Paul France</a> · Dec 2023 – present</h3>
+            <h3><a class="ext" href="https://www.ssvp.fr" target="_blank" rel="noopener">Société de Saint-Vincent-de-Paul France</a></h3>
+            <p class="date">Dec 2023 – present</p>
             <p class="role">Volunteer street outreach</p>
             <p class="field">Social services</p>
             <p>With a group of young students, I take part in street outreach rounds in the city centre, offering coffee or soup and a moment of conversation to people in need.</p>
@@ -359,7 +392,8 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
         <article class="item">
           <a class="logo round" href="https://efs.sante.fr" target="_blank" rel="noopener"><img src="img/efs.png" alt="EFS"></a>
           <div>
-            <h3><a class="ext" href="https://efs.sante.fr" target="_blank" rel="noopener">Établissement Français du Sang (EFS)</a> · June 2024</h3>
+            <h3><a class="ext" href="https://efs.sante.fr" target="_blank" rel="noopener">Établissement Français du Sang (EFS)</a></h3>
+            <p class="date">June 2024</p>
             <p class="role">Blood donation</p>
             <p class="field">Health</p>
             <p>Donated blood through the French Blood Establishment, contributing to the national blood supply and helping patients in need.</p>
